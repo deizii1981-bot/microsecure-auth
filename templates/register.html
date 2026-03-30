@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glass-card">
+    <div class="form-header">
+        <h1>Create Account</h1>
+        <p>Join Microsecure to access secure features.</p>
+    </div>
+    <form method="POST" action="{{ url_for('register') }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit">Register Account</button>
+    </form>
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--text-muted);">
+        Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary); text-decoration: none;">Sign in</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-title">
+    <h1 style="display:flex; align-items:center; gap:0.5rem;">
+        <i data-lucide="shield-alert" style="color: var(--warning);"></i> 
+        Forensic System Logs
+    </h1>
+    <p style="color: var(--text-muted)">Admin-only view of security events and access logs.</p>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp (UTC)</th>
+                <th>User ID</th>
+                <th>Action</th>
+                <th>Details / Status</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td style="color: var(--text-muted);">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>
+                    {% if log.user %}
+                        {{ log.user.username }} (ID: {{ log.user.id }})
+                    {% else %}
+                        <span style="color:var(--text-muted)">Unknown</span>
+                    {% endif %}
+                </td>
+                <td><span class="log-action">{{ log.action.split(' ')[0] }}</span></td>
+                <td>
+                    {% if 'SUCCESS' in log.action %}
+                        <span class="action-status action-success">Success</span>
+                    {% elif 'FAILED' in log.action or 'BLOCKED' in log.action %}
+                        <span class="action-status action-failed">Failed</span>
+                    {% elif 'LOCKED' in log.action %}
+                        <span class="action-status action-locked">Locked</span>
+                    {% else %}
+                        <span style="color: var(--text-muted);">{{ log.action }}</span>
+                    {% endif %}
+                </td>
+                <td style="font-family: monospace; color: var(--text-muted);">{{ log.ip_address or 'N/A' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-muted);">No system logs found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

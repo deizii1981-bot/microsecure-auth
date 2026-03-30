@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-title">
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p style="color: var(--text-muted)">You are successfully authenticated.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <h3>Account Status</h3>
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+            <i data-lucide="shield-check" style="color: var(--success);"></i>
+            <span style="font-weight: 500;">Secure & Active</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <h3>Your Role</h3>
+        <div style="margin-top: 0.5rem;">
+            <span class="role-badge {% if user.role == 'admin' %}admin{% endif %}">{{ user.role }}</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <h3>Security Features</h3>
+        <ul style="color: var(--text-muted); font-size: 0.875rem; margin-left: 1rem; margin-top:0.5rem; line-height: 1.5;">
+            <li>Bcrypt Password Hashing</li>
+            <li>Role-Based Access Control</li>
+            <li>Brute Force Protection</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
