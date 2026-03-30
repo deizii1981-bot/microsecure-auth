@@ -1,15 +1,24 @@
 import os
+from dotenv import load_dotenv
 from flask import Flask, render_template, redirect, url_for, request, flash, abort
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from flask_bcrypt import Bcrypt
 from functools import wraps
 from models import db, User, ActivityLog
 
+# Load local environment variables if available
+load_dotenv()
+
 app = Flask(__name__)
 # Configurations
-app.config['SECRET_KEY'] = 'microsecure_super_secret_key_12345!'
-# Use SQLite DB based on path
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'default-key-for-dev')
+
+# Ensure Heroku / Supabase style formatting is parsed correctly by SQLAlchemy
+db_url = os.environ.get('DATABASE_URL', 'sqlite:///database.db')
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql://", 1)
+    
+app.config['SQLALCHEMY_DATABASE_URI'] = db_url
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 # Initialize Extensions
